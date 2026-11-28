@@ -1,0 +1,30 @@
+2026-11-28 17:58:51 | INFO     | ============================================================
+2026-11-28 17:58:51 | INFO     | BRONZE PIPELINE - EXECUTION STARTED
+2026-11-28 17:58:51 | INFO     | ============================================================
+2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
+2026-11-28 17:58:51 | INFO     | Checking customers.csv...
+2026-11-28 17:58:51 | INFO     | customers.csv copied to the bronze folder...
+2026-11-28 17:58:51 | INFO     | No columns missing in customers
+2026-11-28 17:58:51 | INFO     | Total of rows in table customers.csv: 86
+2026-11-28 17:58:51 | INFO     | Total of good rows in table customers.csv: 86
+2026-11-28 17:58:51 | INFO     | Total of bad rows in table customers.csv: 0
+2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
+2026-11-28 17:58:51 | INFO     | Checking equipment.csv...
+2026-11-28 17:58:51 | INFO     | equipment.csv copied to the bronze folder...
+2026-11-28 17:58:51 | INFO     | No columns missing in equipment
+2026-11-28 17:58:51 | INFO     | Total of rows in table equipment.csv: 110
+2026-11-28 17:58:51 | INFO     | Total of good rows in table equipment.csv: 110
+2026-11-28 17:58:51 | INFO     | Total of bad rows in table equipment.csv: 0
+2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
+2026-11-28 17:58:51 | INFO     | Checking tickets.csv...
+2026-11-28 17:58:51 | INFO     | tickets.csv copied to the bronze folder...
+2026-11-28 17:58:51 | INFO     | No columns missing in tickets
+2026-11-28 17:58:51 | INFO     | Total of rows in table tickets.csv: 250
+2026-11-28 17:58:51 | INFO     | Total of good rows in table tickets.csv: 250
+2026-11-28 17:58:51 | INFO     | Total of bad rows in table tickets.csv: 0
+2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
+2026-11-28 17:58:51 | INFO     | Total of rows: {'customers': 86, 'equipment': 110, 'tickets': 250}
+2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
+2026-11-28 17:58:51 | INFO     | BRONZE PIPELINE - EXECUTION COMPLETED
+2026-11-28 17:58:51 | INFO     | ============================================================
+
