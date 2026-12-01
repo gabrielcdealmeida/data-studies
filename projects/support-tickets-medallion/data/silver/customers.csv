@@ -1,0 +1,83 @@
+﻿customer_id,name,city,email
+1,Diego Silva,Campinas,diego.silva1@example.com
+2,Igor Souza,São Bernardo Do Campo,igor.souza2@example.com
+3,Elisa Santos,Guarulhos,elisa.santos3@example.com
+4,Thiago Santos,Mauá,thiago.santos4@example.com
+5,Olivia Silva,São Paulo,olivia.silva5@example.com
+6,Carla Souza,São Bernardo Do Campo,carla.souza6@example.com
+7,Sofia Gomes,São Paulo,sofia.gomes7@example.com
+8,Thiago Souza,Campinas,thiago.souza8@example.com
+9,Thiago Almeida,São Paulo,thiago.almeida9@example.com
+10,Paulo Gomes,São Bernardo Do Campo,paulo.gomes10@example.com
+11,Ana Oliveira,Campinas,ana.oliveira11@example.com
+12,Olivia Pereira,São Bernardo Do Campo,olivia.pereira12@example.com
+13,Elisa Souza,Osasco,elisa.souza13@example.com
+14,Lucas Santos,São Paulo,lucas.santos14@example.com
+15,Nicolas Santos,São Paulo,nicolas.santos15@example.com
+16,Mariana Gomes,São Paulo,
+17,Bruno Lima,Mauá,bruno.lima17@example.com
+18,Diego Almeida,São Paulo,
+19,Thiago Costa,Santos,thiago.costa19@example.com
+20,Beatriz Pereira,Mauá,beatriz.pereira20@example.com
+21,Gustavo Santos,São Paulo,gustavo.santos21@example.com
+22,Helena Costa,São Paulo,helena.costa22@example.com
+23,Helena Santos,Santo André,helena.santos23@example.com
+24,Igor Lima,Guarulhos,igor.lima24@example.com
+25,Mariana Oliveira,São Bernardo Do Campo,mariana.oliveira25@example.com
+26,Mariana Souza,São Paulo,mariana.souza26@example.com
+27,Igor Santos,São Paulo,igor.santos27@example.com
+28,Felipe Ferreira,Campinas,felipe.ferreira28@example.com
+29,Helena Oliveira,Diadema,
+30,Nicolas Costa,São Paulo,nicolas.costa30@example.com
+31,Thiago Souza,Guarulhos,thiago.souza31@example.com
+32,Lucas Silva,São Bernardo Do Campo,lucas.silva32@example.com
+33,Bruno Pereira,Santo André,bruno.pereira33@example.com
+34,Igor Santos,São Bernardo Do Campo,
+35,Vitor Pereira,São Paulo,vitor.pereira35@example.com
+36,Rafaela Almeida,Guarulhos,rafaela.almeida36@example.com
+37,Paulo Oliveira,São Bernardo Do Campo,
+38,Elisa Souza,Campinas,elisa.souza38@example.com
+39,Thiago Ferreira,São Bernardo Do Campo,thiago.ferreira39@example.com
+40,Vitor Almeida,Mauá,vitor.almeida40@example.com
+41,Nicolas Pereira,São Bernardo Do Campo,nicolas.pereira41@example.com
+42,Elisa Ferreira,Diadema,elisa.ferreira42@example.com
+43,Carla Silva,Santos,carla.silva43@example.com
+44,Diego Oliveira,São Paulo,diego.oliveira44@example.com
+45,Felipe Almeida,Mauá,felipe.almeida45@example.com
+46,Carla Almeida,Santo André,carla.almeida46@example.com
+47,Beatriz Lima,Mauá,beatriz.lima47@example.com
+48,Igor Ferreira,Santos,igor.ferreira48@example.com
+49,Ana Santos,Guarulhos,ana.santos49@example.com
+51,Lucas Santos,São Bernardo Do Campo,
+52,Olivia Oliveira,Diadema,olivia.oliveira52@example.com
+53,Ana Costa,Mauá,
+54,Felipe Ferreira,São Paulo,felipe.ferreira54@example.com
+55,Julia Ferreira,Mauá,julia.ferreira55@example.com
+56,Gustavo Oliveira,Santo André,gustavo.oliveira56@example.com
+57,Felipe Ferreira,Osasco,felipe.ferreira57@example.com
+58,Sofia Silva,Mauá,sofia.silva58@example.com
+59,Lucas Lima,São Paulo,lucas.lima59@example.com
+60,Diego Pereira,Santos,diego.pereira60@example.com
+61,Julia Souza,São Paulo,julia.souza61@example.com
+62,Helena Gomes,São Paulo,helena.gomes62@example.com
+63,Carla Lima,São Bernardo Do Campo,carla.lima63@example.com
+64,Carla Ferreira,Osasco,carla.ferreira64@example.com
+65,Elisa Oliveira,Guarulhos,elisa.oliveira65@example.com
+66,Rafaela Ferreira,São Paulo,rafaela.ferreira66@example.com
+68,Beatriz Almeida,São Bernardo Do Campo,beatriz.almeida68@example.com
+70,Julia Almeida,Guarulhos,julia.almeida70@example.com
+71,Mariana Lima,Mauá,mariana.lima71@example.com
+72,Paulo Santos,São Paulo,paulo.santos72@example.com
+74,Ana Gomes,Mauá,ana.gomes74@example.com
+75,Helena Gomes,São Bernardo Do Campo,helena.gomes75@example.com
+76,Ana Santos,Campinas,ana.santos76@example.com
+77,Bruno Souza,São Paulo,bruno.souza77@example.com
+78,Bruno Pereira,São Paulo,bruno.pereira78@example.com
+79,Sofia Souza,São Bernardo Do Campo,sofia.souza79@example.com
+80,Rafaela Souza,Mauá,rafaela.souza80@example.com
+81,Sofia Gomes,Santo André,sofia.gomes781@example.com
+82,Thiago Costa,Osasco,thiago.costa1982@example.com
+83,Thiago Souza,Diadema,thiago.souza3183@example.com
+84,Carla Almeida,Mauá,carla.almeida4684@example.com
+85,Helena Gomes,Santos,helena.gomes6285@example.com
+86,Ana Gomes,Campinas,ana.gomes7486@example.com

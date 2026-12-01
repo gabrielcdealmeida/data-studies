@@ -1,0 +1,5 @@
+﻿customer_id,name,city,email,reason
+67,Igor Ferreira,Santos,igor.ferreira67@example.com,Duplicate customer
+69,Thiago Souza,Campinas,thiago.souza69@example.com,Duplicate customer
+50,Thiago Costa,Osasco,,Duplicate customer
+73,Helena Santos,Santo André,,Duplicate customer

@@ -1,30 +1,70 @@
-2026-11-28 17:58:51 | INFO     | ============================================================
-2026-11-28 17:58:51 | INFO     | BRONZE PIPELINE - EXECUTION STARTED
-2026-11-28 17:58:51 | INFO     | ============================================================
-2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
-2026-11-28 17:58:51 | INFO     | Checking customers.csv...
-2026-11-28 17:58:51 | INFO     | customers.csv copied to the bronze folder...
-2026-11-28 17:58:51 | INFO     | No columns missing in customers
-2026-11-28 17:58:51 | INFO     | Total of rows in table customers.csv: 86
-2026-11-28 17:58:51 | INFO     | Total of good rows in table customers.csv: 86
-2026-11-28 17:58:51 | INFO     | Total of bad rows in table customers.csv: 0
-2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
-2026-11-28 17:58:51 | INFO     | Checking equipment.csv...
-2026-11-28 17:58:51 | INFO     | equipment.csv copied to the bronze folder...
-2026-11-28 17:58:51 | INFO     | No columns missing in equipment
-2026-11-28 17:58:51 | INFO     | Total of rows in table equipment.csv: 110
-2026-11-28 17:58:51 | INFO     | Total of good rows in table equipment.csv: 110
-2026-11-28 17:58:51 | INFO     | Total of bad rows in table equipment.csv: 0
-2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
-2026-11-28 17:58:51 | INFO     | Checking tickets.csv...
-2026-11-28 17:58:51 | INFO     | tickets.csv copied to the bronze folder...
-2026-11-28 17:58:51 | INFO     | No columns missing in tickets
-2026-11-28 17:58:51 | INFO     | Total of rows in table tickets.csv: 250
-2026-11-28 17:58:51 | INFO     | Total of good rows in table tickets.csv: 250
-2026-11-28 17:58:51 | INFO     | Total of bad rows in table tickets.csv: 0
-2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
-2026-11-28 17:58:51 | INFO     | Total of rows: {'customers': 86, 'equipment': 110, 'tickets': 250}
-2026-11-28 17:58:51 | INFO     | ------------------------------------------------------------
-2026-11-28 17:58:51 | INFO     | BRONZE PIPELINE - EXECUTION COMPLETED
-2026-11-28 17:58:51 | INFO     | ============================================================
+2026-12-01 16:09:20 | INFO     | ============================================================
+2026-12-01 16:09:20 | INFO     | BRONZE PIPELINE - EXECUTION STARTED
+2026-12-01 16:09:20 | INFO     | ============================================================
+2026-12-01 16:09:20 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:20 | INFO     | Checking customers.csv...
+2026-12-01 16:09:20 | INFO     | customers.csv copied to the bronze folder...
+2026-12-01 16:09:20 | INFO     | No columns missing in customers
+2026-12-01 16:09:20 | INFO     | Total of rows in table customers.csv: 86
+2026-12-01 16:09:20 | INFO     | Total of good rows in table customers.csv: 86
+2026-12-01 16:09:20 | INFO     | Total of bad rows in table customers.csv: 0
+2026-12-01 16:09:20 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:20 | INFO     | Checking equipment.csv...
+2026-12-01 16:09:20 | INFO     | equipment.csv copied to the bronze folder...
+2026-12-01 16:09:20 | INFO     | No columns missing in equipment
+2026-12-01 16:09:20 | INFO     | Total of rows in table equipment.csv: 110
+2026-12-01 16:09:20 | INFO     | Total of good rows in table equipment.csv: 110
+2026-12-01 16:09:20 | INFO     | Total of bad rows in table equipment.csv: 0
+2026-12-01 16:09:20 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:20 | INFO     | Checking tickets.csv...
+2026-12-01 16:09:20 | INFO     | tickets.csv copied to the bronze folder...
+2026-12-01 16:09:20 | INFO     | No columns missing in tickets
+2026-12-01 16:09:20 | INFO     | Total of rows in table tickets.csv: 250
+2026-12-01 16:09:20 | INFO     | Total of good rows in table tickets.csv: 250
+2026-12-01 16:09:20 | INFO     | Total of bad rows in table tickets.csv: 0
+2026-12-01 16:09:20 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:20 | INFO     | Total of rows: {'customers': 86, 'equipment': 110, 'tickets': 250}
+2026-12-01 16:09:20 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:20 | INFO     | BRONZE PIPELINE - EXECUTION COMPLETED
+2026-12-01 16:09:20 | INFO     | ============================================================
 
+2026-12-01 16:09:28 | INFO     | 
+
+2026-12-01 16:09:28 | INFO     | ============================================================
+2026-12-01 16:09:28 | INFO     | SILVER PIPELINE - EXECUTION STARTED
+2026-12-01 16:09:28 | INFO     | ============================================================
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | INFO     | Checking customers.csv...
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "sem-arroba.example.com". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "cliente@@example.com". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "sem-arroba.example.com". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "email-invalido". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "cliente@@example.com". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "cliente@@example.com". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Invalid email address! "sem-arroba.example.com". New value = Empty
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | INFO     | customers.csv: Name, City and Email cleaned successfully!
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | WARNING  | Rejected duplicate!: ID 67, Igor Ferreira
+2026-12-01 16:09:28 | WARNING  | Rejected duplicate!: ID 69, Thiago Souza
+2026-12-01 16:09:28 | WARNING  | Rejected duplicate!: ID 50, Thiago Costa
+2026-12-01 16:09:28 | WARNING  | Rejected duplicate!: ID 73, Helena Santos
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | INFO     | Total of rejected customers: 4
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | INFO     | File "customers.csv" updated/added to the "rejected" folder...
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
+2026-12-01 16:09:28 | INFO     | File "customers.csv" updated/added to the "silver" folder...
+2026-12-01 16:09:28 | INFO     | ------------------------------------------------------------
