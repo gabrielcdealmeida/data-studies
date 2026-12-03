@@ -3,6 +3,12 @@ from pathlib import Path
 import logging
 import sys
 
+## Sets the filepath
+file_root = Path(__file__).resolve().parent.parent
+file_path = file_root / 'data' / 'bronze'
+file_path_silver = file_root / 'data' / 'silver'
+file_path_rejected = file_root / 'data' / 'rejected'
+
 logging.basicConfig(
     filename=Path(__file__).resolve().parent.parent / 'logs' / 'log.txt',
     level=logging.INFO,
@@ -10,86 +16,111 @@ logging.basicConfig(
     datefmt="%Y-%m-%d %H:%M:%S"
 )
 
-logging.info('\n')
-logging.info("=" * 60)
-logging.info("SILVER PIPELINE - EXECUTION STARTED")
-logging.info("=" * 60)
-
-file_root = Path(__file__).resolve().parent.parent
-file_path = file_root / 'data' / 'bronze'
-file_path_silver = file_root / 'data' / 'silver'
-file_path_rejected = file_root / 'data' / 'rejected'
-
-try:
-    ## Open, fixes the 'customers.csv' table, and writes a new file on the silver folder
-    with open(file_path / 'customers.csv', mode='r', encoding='utf-8-sig', newline='' ) as customers_file:
+## Logging function
+def log(level, string):
+    if level == 'info':
         logging.info("-" * 60)
-        logging.info(f'Checking customers.csv...')
-        
-        data = csv.reader(customers_file)
-        header = next(data)
-        
-        clean_rows = []
-        rejected_rows = []
-        seen = set()
+        logging.info(string)
 
-        final_rows = []
-
-        for row in data:
-            
-            ## Cleans empty spaces and formats the name of the customer
-            row[1] = row[1].strip().title()
-
-            ## Formats the name of the cities
-            row[2] = row[2].title()
-            row[2] = ' '.join(row[2].split())
-
-            ## São Paulo
-            if row[2] == 'Sao Paulo':
-                row[2] = 'São Paulo'
-
-            ## São Bernardo do Campo
-            if row[2] == 'S.Bernardo Do Campo' or row[2] == 'S. Bernardo Do Campo':
-                row[2] = 'São Bernardo Do Campo'
-
-            ## Mauá
-            if row[2] == 'Maua':
-                row[2] = 'Mauá'
-
-            ## Santo André
-            if row[2] == 'Santo Andre':
-                row[2] = 'Santo André'
-
-            ## Formats the email addresses and makes the invalid ones empty
-            row[3] = row[3].strip()
-
-            if '@' not in row[3] or row[3] == '' or '@@' in row[3]:
-                logging.info("-" * 60)
-                logging.warning(f'Invalid email address! "{row[3]}". New value = Empty')
-                row[3] = ''
-
-            ## Adds the clean rows to a list
-            clean_rows.append(row)
-
+    elif level == 'warning':
         logging.info("-" * 60)
-        logging.info('customers.csv: Name, City and Email cleaned successfully!')
-        logging.info(("-" * 60))
+        logging.warning(string)
 
-except FileNotFoundError:
-    print(f'Error: File "customers.csv" not found!')
-    logging.error(f'Error: File "customers.csv" not found!')
-    logging.info(("-" * 60))
-    logging.info("Unsuccessful!")
-    logging.error("SILVER PIPELINE - EXECUTION INTERRUPTED")
-    logging.info(("=" * 60) + '\n')
-    sys.exit(1)
-    
-else:
-    ## Looks for duplicate customers and stores the rejected rows
-        ## Sorts the list leaving empty email addressess at last
-    clean_rows = sorted(clean_rows, key=lambda row: row[3] == '')
+    elif level == 'error':
+        logging.info("-" * 60) 
+        logging.error(string)
 
+    elif level == 'init':
+        logging.info('\n')
+        logging.info("=" * 60) 
+        logging.info(string)
+        logging.info("=" * 60)
+
+## Reads the CSV file
+def read_csv(filename):
+    table = []
+    header = []
+
+    try:
+        with open(file_path / filename, mode='r', encoding='utf-8-sig', newline='' ) as file:
+                log('info', f'Checking {filename}...')
+                data = csv.reader(file)
+                header = next(data)
+
+                for row in data:
+                    table.append(row)
+
+                return header, table
+        
+    except FileNotFoundError as e:
+        print(f'Error: File {filename} not found!')
+        log('error', f'Error: File {filename} not found!')
+        log('error', 'SILVER PIPELINE - EXECUTION INTERRUPTED')
+        return e
+
+## Cleans the customers file
+def clean_customers(table):
+    clean_rows = []
+    invalid_email_ids = []
+
+    count_empty_email = 0
+    count_invalid_email = 0
+
+    for row in table:
+        
+        ## Cleans empty spaces and formats the name of the customer
+        row[1] = row[1].strip().title()
+
+        ## Formats the name of the cities
+        row[2] = row[2].title()
+        row[2] = ' '.join(row[2].split())
+
+        ## São Paulo
+        if row[2] == 'Sao Paulo':
+            row[2] = 'São Paulo'
+
+        ## São Bernardo do Campo
+        if row[2] == 'S.Bernardo Do Campo' or row[2] == 'S. Bernardo Do Campo':
+            row[2] = 'São Bernardo Do Campo'
+
+        ## Mauá
+        if row[2] == 'Maua':
+            row[2] = 'Mauá'
+
+        ## Santo André
+        if row[2] == 'Santo Andre':
+            row[2] = 'Santo André'
+
+        ## Formats the email addresses and makes the invalid ones empty
+        row[3] = row[3].strip()
+        
+        if row[3] == '':
+            count_empty_email += 1
+
+        if '@' not in row[3] or '@@' in row[3]:
+            count_invalid_email += 1
+            row[3] = ''
+
+            invalid_email_ids.append(row[0])
+
+        ## Adds the clean rows to a list
+        clean_rows.append(row)
+
+    log('info', f'{count_invalid_email} invalid emails set to empty ({count_empty_email} already empty). IDs: {", ".join(invalid_email_ids)}.')
+    log('info', 'customers.csv: Name, City and Email cleaned successfully!')
+
+    return clean_rows
+
+## Looks for duplicate customers, stores the rejected rows and final rows
+def deduplicate_customers(table):
+    rejected_rows = []
+    final_rows = []
+    seen = set()
     rej_count = 0
+
+    ## Sorts the list leaving empty email addressess at last
+    clean_rows = table
+    clean_rows = sorted(clean_rows, key=lambda row: row[3] == '')
 
     for c_row in clean_rows:
         ## Compares the name and city, the two requirements to determine duplicity
@@ -100,23 +131,10 @@ else:
         else:
             ## Counts how many duplicates were there
             rej_count += 1
-            logging.warning(f'Rejected duplicate!: ID {c_row[0]}, {c_row[1]}')
+            log('warning', f'Rejected duplicate: ID {c_row[0]}, {c_row[1]}')
             rejected_rows.append(c_row + ['Duplicate customer'])
 
-    ## Writes the duplicates on the rejected customers file
-    with open(file_path_rejected / 'customers.csv', mode='w', encoding='utf-8-sig', newline='' ) as rejected_customers_file:
-        writer_rej = csv.writer(rejected_customers_file)
-        header_rej = header + ['reason']
-        writer_rej.writerow(header_rej)
-        writer_rej.writerows(rejected_rows)
-
-    logging.info(("-" * 60))
-    logging.info((f'Total of rejected customers: {rej_count}'))
-    logging.info(("-" * 60))
-    logging.info((f'File "customers.csv" updated/added to the "rejected" folder...'))
-    logging.info(("-" * 60))
-
-    ## Writes the clean data on the silver layer, ignoring the rejected customers
+    ## Generates the final list
     rejected_ids = {row[0] for row in rejected_rows}
     clean_rows = sorted(clean_rows, key=lambda row: int(row[0]), reverse=False)
 
@@ -124,13 +142,52 @@ else:
         if f_row[0] not in rejected_ids:
             final_rows.append(f_row)
 
-    with open(file_path_silver / 'customers.csv', mode='w', encoding='utf-8-sig', newline='' ) as clean_customers_file:
-        writer = csv.writer(clean_customers_file) 
-        writer.writerow(header)
-        writer.writerows(final_rows)
+    return final_rows, rejected_rows, rej_count, len(clean_rows)
 
-    logging.info(("-" * 60))
-    logging.info((f'File "customers.csv" updated/added to the "silver" folder...'))
-    logging.info(("-" * 60))
+## Writes the final file and the rejecteds file
+def write_file(filename, header, rejected_list, final_list, rej_count, clean_rows):
+    ## Writes the duplicates on the rejected customers file
+    try:
+        with open(file_path_rejected / filename, mode='w', encoding='utf-8-sig', newline='' ) as rejecteds_file:
+            writer_rej = csv.writer(rejecteds_file)
+            header_rej = header + ['reason']
+            writer_rej.writerow(header_rej)
+            writer_rej.writerows(rejected_list)
+
+    except FileNotFoundError as e:
+        print(f'Error: File path to {filename} not found!')
+        log('error', f'Error: File path to {filename} not found!')
+        log('error', 'SILVER PIPELINE - EXECUTION INTERRUPTED')
+        return e
+    
+    try:
+        with open(file_path_silver / filename, mode='w', encoding='utf-8-sig', newline='' ) as final_customers_file:
+            writer = csv.writer(final_customers_file) 
+            writer.writerow(header)
+            writer.writerows(final_list)
+        
+            log('info', f'Total of customers: {len(clean_rows)}')
+            log('info', f'Total of customers kept: {len(final_list)}')
+            log('info', f'Total of rejected customers: {rej_count}')
+        
+            log('info', f'File "customers.csv" updated/added to the "rejected" folder...')
+            log('info', f'File "customers.csv" updated/added to the "silver" folder...')
+
+    except FileNotFoundError as e:
+        print(f'Error: File path to {filename} not found!')
+        log('error', f'Error: File path to {filename} not found!')
+        log('error', 'SILVER PIPELINE - EXECUTION INTERRUPTED')
+        return e
+
+
+## IT STARTS HERE:
+log('init', 'SILVER PIPELINE - EXECUTION STARTED')
+
+## Customers
+header, table = read_csv('customers.csv')
+clean_table = clean_customers(table)
+final_table, rejecteds_table, rejecteds_count, customers_count = deduplicate_customers(clean_table)
+write_file('customers.csv', header, rejecteds_table, final_table, rejecteds_count, clean_table)
+    
         
 
