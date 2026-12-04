@@ -1,0 +1,9 @@
+﻿equipment_id,model,customer_id,install_date,reason
+13,Micro Welder X2,69,2025-02-14,Customer_ID removed as a duplicate from customers.csv
+17,Polishtech 300,999,2023-06-02,Customer_ID does not exist in source
+39,Print Pro 3D,0,2025-01-13,Customer_ID does not exist in source
+71,GT Laser 20W,73,2019-09-04,Customer_ID removed as a duplicate from customers.csv
+81,Print Pro 3D,73,2022-03-28,Customer_ID removed as a duplicate from customers.csv
+88,Cast Master 5,,2022-02-13,Customer_ID does not exist in source
+103,Micro Welder X2,5000,2024-08-03,Customer_ID does not exist in source
+106,Cast Master 5,50,2021-02-19,Customer_ID removed as a duplicate from customers.csv

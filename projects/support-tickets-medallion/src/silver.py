@@ -2,6 +2,7 @@ import csv
 from pathlib import Path
 import logging
 import sys
+from datetime import datetime as dt
 
 ## Sets the filepath
 file_root = Path(__file__).resolve().parent.parent
@@ -9,6 +10,7 @@ file_path = file_root / 'data' / 'bronze'
 file_path_silver = file_root / 'data' / 'silver'
 file_path_rejected = file_root / 'data' / 'rejected'
 
+## Sets logging
 logging.basicConfig(
     filename=Path(__file__).resolve().parent.parent / 'logs' / 'log.txt',
     level=logging.INFO,
@@ -142,10 +144,10 @@ def deduplicate_customers(table):
         if f_row[0] not in rejected_ids:
             final_rows.append(f_row)
 
-    return final_rows, rejected_rows, rej_count, len(clean_rows)
+    return final_rows, rejected_rows, rej_count, len(clean_rows), list(rejected_ids)
 
-## Writes the final file and the rejecteds file
-def write_file(filename, header, rejected_list, final_list, rej_count, clean_rows):
+## Writes the final file and the rejecteds file - customers
+def write_file_customers(filename, header, rejected_list, final_list, rej_count, clean_rows):
     ## Writes the duplicates on the rejected customers file
     try:
         with open(file_path_rejected / filename, mode='w', encoding='utf-8-sig', newline='' ) as rejecteds_file:
@@ -179,6 +181,122 @@ def write_file(filename, header, rejected_list, final_list, rej_count, clean_row
         log('error', 'SILVER PIPELINE - EXECUTION INTERRUPTED')
         return e
 
+## Cleans the equipments file
+def clean_equipment(table):
+    clean_rows = []
+
+    for row in table:
+        ## Corrects the model names
+        row[1] = ((''.join(row[1])).strip()).replace('-',' ').title()
+
+        if row[1] == 'Microwelder X2' or row[1] == 'Micro Welder X 2' or row[1] == 'Mw X2':
+            row[1] = 'Micro Welder X2'
+
+        elif row[1] == 'Castmaster 5':
+            row[1] = 'Cast Master 5'
+
+        elif row[1] == 'Gt Laser 20W' or row[1] == 'Gt Laser 20 W':
+            row[1] = 'GT Laser 20W'
+
+        elif row[1] == 'Printpro 3D':
+            row[1] = 'Print Pro 3D'
+
+        ## Corrects the dates
+        flag = False
+        try:
+            parsed_date = dt.strptime(row[3], '%d/%m/%Y')
+            row[3] = parsed_date.strftime('%Y-%m-%d')
+            flag = False
+        except ValueError:
+            pass
+            flag = True
+
+        try:
+            parsed_date = dt.strptime(row[3], '%d-%b-%Y')
+            row[3] = parsed_date.strftime('%Y-%m-%d')
+            flag = False
+        except ValueError:
+            pass
+            flag = True
+
+        try:
+            parsed_date = dt.strptime(row[3], '%Y-%m-%d')
+            row[3] = parsed_date.strftime('%Y-%m-%d')
+            flag = False
+        except ValueError:
+            pass
+            flag = True
+
+        if flag == True:
+            row[3] = ''
+
+        clean_rows.append(row)
+
+    log('info', 'equipment.csv: Model name and Date formats cleaned successfully!')
+
+    return clean_rows
+
+## Checks for equipments with non-existing customers
+def customer_not_in(customers_table, equipments_table, rejected_customers_ids):
+    final_table_equipments = []
+    count_start = len(equipments_table)
+    count_rej_ne = 0
+    count_rej_dup = 0
+
+    c_ids = {id[0] for id in customers_table}
+    non_existing_customers = [row + ["Customer_ID does not exist in source"] for row in equipments_table if row[2] not in c_ids]
+    count_rej_ne = len(non_existing_customers)
+
+    ## Checks if those customers might have been removed by the duplicates separation in customers.csv
+    for row in non_existing_customers:
+        if row[2] in rejected_customers_ids:
+            row[4] = 'Customer_ID removed as a duplicate from customers.csv'
+            count_rej_dup += 1
+            count_rej_ne -= 1
+
+    
+    rejected_ids = [row[2] for row in non_existing_customers]
+
+    ## Generates the final list without the rejected ones
+    for f_row in equipments_table:
+        if f_row[2] not in rejected_ids:
+            final_table_equipments.append(f_row)
+
+    count_kept = len(final_table_equipments)
+
+    log('info', f'{count_kept} equipment rows kept, {count_rej_dup} customers removed as duplicates, and {count_rej_ne} non-existing Customer_IDs removed.')
+    
+    return non_existing_customers, final_table_equipments
+
+## Writes the equipments file
+def write_file_equipments(filename, header, final_table_equipments, rejected_list):
+    try:
+        with open(file_path_silver / filename, mode='w', encoding='utf-8-sig', newline='' ) as equipments_file:
+            writer = csv.writer(equipments_file)
+            writer.writerow(header)
+            writer.writerows(final_table_equipments)
+
+    except FileNotFoundError as e:
+        print(f'Error: File path to {filename} not found!')
+        log('error', f'Error: File path to {filename} not found!')
+        log('error', 'SILVER PIPELINE - EXECUTION INTERRUPTED')
+        return e
+
+    try:
+        with open(file_path_rejected / filename, mode='w', encoding='utf-8-sig', newline='' ) as rejecteds_file:
+            writer_rej = csv.writer(rejecteds_file)
+            header_rej = header + ['reason']
+            writer_rej.writerow(header_rej)
+            writer_rej.writerows(rejected_list)
+
+    except FileNotFoundError as e:
+        print(f'Error: File path to {filename} not found!')
+        log('error', f'Error: File path to {filename} not found!')
+        log('error', 'SILVER PIPELINE - EXECUTION INTERRUPTED')
+        return e
+
+    log('info', f'File "equipment.csv" updated/added to the "rejected" folder...')
+    log('info', f'File "equipment.csv" updated/added to the "silver" folder...')
 
 ## IT STARTS HERE:
 log('init', 'SILVER PIPELINE - EXECUTION STARTED')
@@ -186,8 +304,13 @@ log('init', 'SILVER PIPELINE - EXECUTION STARTED')
 ## Customers
 header, table = read_csv('customers.csv')
 clean_table = clean_customers(table)
-final_table, rejecteds_table, rejecteds_count, customers_count = deduplicate_customers(clean_table)
-write_file('customers.csv', header, rejecteds_table, final_table, rejecteds_count, clean_table)
-    
-        
+final_table, rejecteds_table, rejecteds_count, customers_count, rejected_customers_ids = deduplicate_customers(clean_table)
+write_file_customers('customers.csv', header, rejecteds_table, final_table, rejecteds_count, clean_table)
+
+## Equipment
+header, table = read_csv('equipment.csv') 
+clean_table = clean_equipment(table) 
+rejected_equipments, final_table_equipments = customer_not_in(final_table, clean_table, rejected_customers_ids)
+write_file_equipments('equipment.csv', header, final_table_equipments, rejected_equipments)  
+
 

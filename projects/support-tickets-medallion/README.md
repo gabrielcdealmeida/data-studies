@@ -80,7 +80,7 @@ Processing order: customers → equipment → tickets, so referential integrity 
 
 ### equipment
 
-- Model: normalize spelling and map every variant to the 5 canonical models (CastMaster 5, Print Pro 3D, PolishTech 300, MicroWelder X2, GT Laser 20W).
+- Model: normalize spelling and map every variant to the 5 canonical models (Cast Master 5, Print Pro 3D, Polishtech 300, Micro Welder X2, GT Laser 20W).
 - Install date: parse the two known formats (`YYYY-MM-DD` and `DD/MM/YYYY`) and output ISO dates. A missing date is kept as empty.
 - Missing `customer_id`, or one that is not in the clean customers table: rejected.
 
@@ -126,7 +126,7 @@ Run the commands from the project root, because file paths are relative to it. E
 |---|---|
 | Bronze: copy, file/column/row checks, logging | Done |
 | Silver: customers | Done |
-| Silver: equipment | To do |
+| Silver: equipment | Done |
 | Silver: tickets | To do |
 | Gold tables | To do |
 | Data quality report (rows in, kept and rejected per table) | To do |
