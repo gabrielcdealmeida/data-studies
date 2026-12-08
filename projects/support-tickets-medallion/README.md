@@ -94,6 +94,7 @@ Processing order: customers → equipment → tickets, so referential integrity 
 - `closed_at` is the source of truth for "closed". If the raw status disagrees with a valid `closed_at`, the ticket is kept and flagged as a status conflict instead of being rejected.
 - Status says closed but `closed_at` is empty: rejected.
 
+
 ### Known limitations
 
 - Customers with the same name and city are treated as duplicates, which may merge two different people.
@@ -127,7 +128,7 @@ Run the commands from the project root, because file paths are relative to it. E
 | Bronze: copy, file/column/row checks, logging | Done |
 | Silver: customers | Done |
 | Silver: equipment | Done |
-| Silver: tickets | To do |
+| Silver: tickets | Done |
 | Gold tables | To do |
 | Data quality report (rows in, kept and rejected per table) | To do |
 

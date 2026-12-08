@@ -1,0 +1,44 @@
+﻿ticket_id,equipment_id,opened_at,closed_at,status,reason
+1,17,2025-07-07,2025-07-11,Open,Equipment ID does not exist in the silver layer equipment.csv table
+5,39,2025-04-14,2025-04-16,Closed,Equipment ID does not exist in the silver layer equipment.csv table
+12,104,,,In Progress,No opening date
+27,38,2024-04-27,,Closed,Status closed but no closed_at date informed
+28,777,2025-12-07,,Open,Equipment ID does not exist in the silver layer equipment.csv table
+32,98,2026-02-16,,Closed,Status closed but no closed_at date informed
+33,60,2026-02-11,2020-02-12,Open,Opened_at is later than closed_at
+34,81,2024-11-19,2024-12-05,Open,Equipment ID does not exist in the silver layer equipment.csv table
+52,71,2026-08-14,2026-08-31,Open,Equipment ID does not exist in the silver layer equipment.csv table
+56,102,2024-05-29,,Closed,Status closed but no closed_at date informed
+59,31,2024-11-04,,Closed,Status closed but no closed_at date informed
+67,92,,,Open,No opening date
+79,9999,2025-06-14,2025-06-18,Open,Equipment ID does not exist in the silver layer equipment.csv table
+84,71,2025-08-09,,Open,Equipment ID does not exist in the silver layer equipment.csv table
+92,11,2024-02-16,2020-10-01,Open,Opened_at is later than closed_at
+94,39,2025-04-09,2025-04-15,Open,Equipment ID does not exist in the silver layer equipment.csv table
+96,17,2026-02-17,2026-02-21,Closed,Equipment ID does not exist in the silver layer equipment.csv table
+97,32,2024-05-24,,Closed,Status closed but no closed_at date informed
+103,71,2024-10-22,2024-11-06,Closed,Equipment ID does not exist in the silver layer equipment.csv table
+104,17,2026-09-25,,In Progress,Equipment ID does not exist in the silver layer equipment.csv table
+141,0,2024-07-03,2024-07-27,Closed,Equipment ID does not exist in the silver layer equipment.csv table
+144,39,2025-04-19,2025-05-03,Closed,Equipment ID does not exist in the silver layer equipment.csv table
+154,43,,2025-11-21,Open,No opening date
+167,8,2025-09-24,2020-10-02,In Progress,Opened_at is later than closed_at
+168,71,2025-02-25,,In Progress,Equipment ID does not exist in the silver layer equipment.csv table
+170,13,2025-06-20,2025-07-10,Closed,Equipment ID does not exist in the silver layer equipment.csv table
+173,82,2024-01-10,,Closed,Status closed but no closed_at date informed
+184,41,2025-01-04,,Closed,Status closed but no closed_at date informed
+185,47,2026-02-18,,Closed,Status closed but no closed_at date informed
+192,39,2024-11-24,2024-12-01,Open,Equipment ID does not exist in the silver layer equipment.csv table
+197,10,2025-04-04,,Closed,Status closed but no closed_at date informed
+201,66,,2026-02-26,Closed,No opening date
+220,,2026-03-04,2026-03-16,Closed,Equipment ID does not exist in the silver layer equipment.csv table
+222,39,2026-06-14,2026-06-26,Open,Equipment ID does not exist in the silver layer equipment.csv table
+228,81,2025-02-28,2025-03-21,Open,Equipment ID does not exist in the silver layer equipment.csv table
+232,88,2026-02-19,,Closed,Status closed but no closed_at date informed
+237,17,2025-08-30,2025-09-14,Closed,Equipment ID does not exist in the silver layer equipment.csv table
+242,28,2024-03-29,,Closed,Status closed but no closed_at date informed
+247,47,2026-08-14,,Closed,Status closed but no closed_at date informed
+248,47,2025-07-13,,Closed,Status closed but no closed_at date informed
+44,44,2026-08-28,2026-09-02,Closed,Duplicate Ticket ID
+118,28,2024-07-25,2024-08-12,Open,Duplicate Ticket ID
+187,74,2025-06-17,2025-06-23,In Progress,Duplicate Ticket ID

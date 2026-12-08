@@ -21,11 +21,13 @@ logging.basicConfig(
 ## Logging function
 def log(level, string):
     if level == 'info':
+        logging.info(string)
+
+    elif level == 'info_div':
         logging.info("-" * 60)
         logging.info(string)
 
     elif level == 'warning':
-        logging.info("-" * 60)
         logging.warning(string)
 
     elif level == 'error':
@@ -38,6 +40,71 @@ def log(level, string):
         logging.info(string)
         logging.info("=" * 60)
 
+    elif level == 'end':
+        logging.info("-" * 60) 
+        logging.info(string)
+        logging.info("=" * 60)
+
+def correct_date(row, column_position):
+    ## EXAMPLE: 01/02/2001 > 2001-02-01
+    try:
+        parsed_date = dt.strptime(row[column_position], '%d/%m/%Y')
+        row[column_position] = parsed_date.strftime('%Y-%m-%d')
+        return row[column_position]
+    except ValueError:
+        pass
+
+    ## EXAMPLE: 01-Feb-2001 > 2001-02-01
+    try:
+        parsed_date = dt.strptime(row[column_position], '%d-%b-%Y')
+        row[column_position] = parsed_date.strftime('%Y-%m-%d')
+        return row[column_position]    
+    except ValueError:
+        pass
+
+    ## EXAMPLE: 2001-02-01 (str) > 2001-02-01 (date)
+    try:
+        parsed_date = dt.strptime(row[column_position], '%Y-%m-%d')
+        row[column_position] = parsed_date.strftime('%Y-%m-%d')
+        return row[column_position]
+    except ValueError:
+        pass
+
+    ## EXAMPLE: 2001-02-01 00:00:00 > 2001-02-01
+    try:
+        parsed_date = dt.strptime(row[column_position], '%Y-%m-%d %H:%M:%S')
+        row[column_position] = parsed_date.strftime('%Y-%m-%d')
+        return row[column_position]
+    except ValueError:
+        pass
+
+    ## EXAMPLE: 2001-02-01 00:00 > 2001-02-01
+    try:
+        parsed_date = dt.strptime(row[column_position], '%Y-%m-%d %H:%M')
+        row[column_position] = parsed_date.strftime('%Y-%m-%d')
+        return row[column_position]
+    except ValueError:
+        pass
+
+    ## EXAMPLE: 01/02/2001 00:00:00 > 2001-02-01
+    try:
+        parsed_date = dt.strptime(row[column_position], '%d/%m/%Y %H:%M:%S')
+        row[column_position] = parsed_date.strftime('%Y-%m-%d')
+        return row[column_position]
+    except ValueError:
+        pass
+
+    ## EXAMPLE: 01/02/2001 00:00 > 2001-02-01
+    try:
+        parsed_date = dt.strptime(row[column_position], '%d/%m/%Y %H:%M')
+        row[column_position] = parsed_date.strftime('%Y-%m-%d')
+        return row[column_position]
+    except ValueError:
+        pass
+
+    row[column_position] = None   
+    return row[column_position]
+
 ## Reads the CSV file
 def read_csv(filename):
     table = []
@@ -45,7 +112,7 @@ def read_csv(filename):
 
     try:
         with open(file_path / filename, mode='r', encoding='utf-8-sig', newline='' ) as file:
-                log('info', f'Checking {filename}...')
+                log('info_div', f'Checking {filename}...')
                 data = csv.reader(file)
                 header = next(data)
 
@@ -202,33 +269,7 @@ def clean_equipment(table):
             row[1] = 'Print Pro 3D'
 
         ## Corrects the dates
-        flag = False
-        try:
-            parsed_date = dt.strptime(row[3], '%d/%m/%Y')
-            row[3] = parsed_date.strftime('%Y-%m-%d')
-            flag = False
-        except ValueError:
-            pass
-            flag = True
-
-        try:
-            parsed_date = dt.strptime(row[3], '%d-%b-%Y')
-            row[3] = parsed_date.strftime('%Y-%m-%d')
-            flag = False
-        except ValueError:
-            pass
-            flag = True
-
-        try:
-            parsed_date = dt.strptime(row[3], '%Y-%m-%d')
-            row[3] = parsed_date.strftime('%Y-%m-%d')
-            flag = False
-        except ValueError:
-            pass
-            flag = True
-
-        if flag == True:
-            row[3] = ''
+        row[3] = correct_date(row, 3)
 
         clean_rows.append(row)
 
@@ -264,7 +305,7 @@ def customer_not_in(customers_table, equipments_table, rejected_customers_ids):
 
     count_kept = len(final_table_equipments)
 
-    log('info', f'{count_kept} equipment rows kept, {count_rej_dup} customers removed as duplicates, and {count_rej_ne} non-existing Customer_IDs removed.')
+    log('info', f'{count_start} rows in total, {count_kept} equipment rows kept, {count_rej_dup} equipments removed for duplicate customers, and {count_rej_ne} non-existing Customer_IDs removed.')
     
     return non_existing_customers, final_table_equipments
 
@@ -298,6 +339,104 @@ def write_file_equipments(filename, header, final_table_equipments, rejected_lis
     log('info', f'File "equipment.csv" updated/added to the "rejected" folder...')
     log('info', f'File "equipment.csv" updated/added to the "silver" folder...')
 
+## Cleans the tickets file and deduplicates it
+def clean_tickets(table):
+    clean_rows = []
+    final_rows = []
+    rejected_rows = []
+    seen = set()
+
+    for row in table:
+        ## Cleans the status column
+        row[4] = row[4].strip().title()
+        if row[4] == 'Aberto':
+            row[4] = 'Open'
+        elif row[4] == 'Fechado':
+            row[4] = 'Closed'
+
+        ## Formats the date columns
+        row[2] = correct_date(row, 2)
+        row[3] = correct_date(row, 3)
+
+        clean_rows.append(row)
+
+        ## Identifies the unique ticket IDs
+        if row[0] not in seen:
+            seen.add(row[0])
+            final_rows.append(row)
+        else:
+            rejected_rows.append(row + ['Duplicate Ticket ID'])
+
+    log('info', f'tickets.csv: Status and Date formats cleaned successfully! {len(rejected_rows)} duplicate rows rejected.')
+
+    return clean_rows, final_rows, rejected_rows
+
+## Tickets separation
+def tickets_separation(table, equipment_table):
+    final_rows = []
+    rejected_rows = []
+    equipment_ids = [row[0] for row in equipment_table]
+    count_true = 0
+    count_false = 0
+
+    for row in table:
+        ## Separates the rows without opened_at date
+        if row[2] == None:
+            rejected_rows.append(row + ['No opening date'])
+        ## Separates the rows where opened_at is later than closed_at
+        elif (row[2] != None and row[3] != None) and (row[2] > row[3]):
+            rejected_rows.append(row + ['Opened_at is later than closed_at']) 
+        ## Separates the rows where status is closed but no closed_at date is informed
+        elif row[4] == 'Closed' and row[3] == None:
+            rejected_rows.append(row + ['Status closed but no closed_at date informed'])
+        ## Separates the rows where Equipment ID does not exist in equipment.csv table
+        elif row[1] not in equipment_ids:
+            rejected_rows.append(row + ['Equipment ID does not exist in the silver layer equipment.csv table'])
+
+        else:
+            ## Checks for status conflicts (Open or In Progress even though the closed at date is already filled)
+            if (row[3] != None and row[4] == 'In Progress') or (row[3] != None and row[4] == 'Open'):
+                final_rows.append(row + [True])
+                count_true += 1
+            else:
+                final_rows.append(row + [False])
+                count_false += 1
+
+    log('info', f'tickets.csv: {len(final_rows)} rows kept after separation. {len(rejected_rows)} rejected by the validation rules.')
+    log('info', f'{count_true} rows with status conflict = True | {count_false} rows with status conflict = False')
+
+    return final_rows, rejected_rows
+
+## Writes the tickets file
+def write_file_tickets(filename, header, final_table_tickets, rejected_list):
+    try:
+        with open(file_path_silver / filename, mode='w', encoding='utf-8-sig', newline='' ) as tickets_file:
+            writer = csv.writer(tickets_file)
+            writer.writerow(header + ['status_conflict'])
+            writer.writerows(final_table_tickets)
+
+    except FileNotFoundError as e:
+        print(f'Error: File path to {filename} not found!')
+        log('error', f'Error: File path to {filename} not found!')
+        log('error', 'SILVER PIPELINE - EXECUTION INTERRUPTED')
+        return e
+
+    try:
+        with open(file_path_rejected / filename, mode='w', encoding='utf-8-sig', newline='' ) as rejecteds_file:
+            writer_rej = csv.writer(rejecteds_file)
+            header_rej = header + ['reason']
+            writer_rej.writerow(header_rej)
+            writer_rej.writerows(rejected_list)
+
+    except FileNotFoundError as e:
+        print(f'Error: File path to {filename} not found!')
+        log('error', f'Error: File path to {filename} not found!')
+        log('error', 'SILVER PIPELINE - EXECUTION INTERRUPTED')
+        return e
+
+    log('info', f'File "tickets.csv" updated/added to the "rejected" folder...')
+    log('info', f'File "tickets.csv" updated/added to the "silver" folder...')
+        
 ## IT STARTS HERE:
 log('init', 'SILVER PIPELINE - EXECUTION STARTED')
 
@@ -311,6 +450,14 @@ write_file_customers('customers.csv', header, rejecteds_table, final_table, reje
 header, table = read_csv('equipment.csv') 
 clean_table = clean_equipment(table) 
 rejected_equipments, final_table_equipments = customer_not_in(final_table, clean_table, rejected_customers_ids)
-write_file_equipments('equipment.csv', header, final_table_equipments, rejected_equipments)  
+write_file_equipments('equipment.csv', header, final_table_equipments, rejected_equipments)
 
+## Tickets
+header, table = read_csv('tickets.csv')
+clean_table, final_table_tickets, rejecteds_table = clean_tickets(table)
+final_rows, rejected_tickets = tickets_separation(final_table_tickets, final_table_equipments)
+rejected_tickets = rejected_tickets + rejecteds_table
+log('info', f'{len(clean_table)} rows in total. {len(final_rows)} kept. {len(rejected_tickets)} rejected.')
+write_file_tickets('tickets.csv', header, final_rows, rejected_tickets)
 
+log('end', 'SILVER PIPELINE - EXECUTION COMPLETED')

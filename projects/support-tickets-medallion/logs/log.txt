@@ -26,44 +26,38 @@
 2026-12-01 16:09:20 | INFO     | Total of rows: {'customers': 86, 'equipment': 110, 'tickets': 250}
 2026-12-01 16:09:20 | INFO     | ------------------------------------------------------------
 2026-12-01 16:09:20 | INFO     | BRONZE PIPELINE - EXECUTION COMPLETED
-2026-12-01 16:09:20 | INFO     | ============================================================
+2026-12-01 16:09:20 | INFO     | ============================================================2026-12-08 18:08:03 | INFO     | 
 
-2026-12-04 17:02:06 | INFO     | 
-
-2026-12-04 17:02:06 | INFO     | ============================================================
-2026-12-04 17:02:06 | INFO     | SILVER PIPELINE - EXECUTION STARTED
-2026-12-04 17:02:06 | INFO     | ============================================================
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | Checking customers.csv...
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | 9 invalid emails set to empty (2 already empty). IDs: 16, 18, 29, 34, 37, 50, 51, 53, 73.
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | customers.csv: Name, City and Email cleaned successfully!
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | WARNING  | Rejected duplicate: ID 67, Igor Ferreira
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | WARNING  | Rejected duplicate: ID 69, Thiago Souza
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | WARNING  | Rejected duplicate: ID 50, Thiago Costa
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | WARNING  | Rejected duplicate: ID 73, Helena Santos
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | Total of customers: 86
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | Total of customers kept: 82
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | Total of rejected customers: 4
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | File "customers.csv" updated/added to the "rejected" folder...
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | File "customers.csv" updated/added to the "silver" folder...
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | Checking equipment.csv...
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | equipment.csv: Model name and Date formats cleaned successfully!
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | 102 equipment rows kept, 4 customers removed as duplicates, and 4 non-existing Customer_IDs removed.
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | File "equipment.csv" updated/added to the "rejected" folder...
-2026-12-04 17:02:06 | INFO     | ------------------------------------------------------------
-2026-12-04 17:02:06 | INFO     | File "equipment.csv" updated/added to the "silver" folder...
+2026-12-08 18:08:03 | INFO     | ============================================================
+2026-12-08 18:08:03 | INFO     | SILVER PIPELINE - EXECUTION STARTED
+2026-12-08 18:08:03 | INFO     | ============================================================
+2026-12-08 18:08:03 | INFO     | ------------------------------------------------------------
+2026-12-08 18:08:03 | INFO     | Checking customers.csv...
+2026-12-08 18:08:03 | INFO     | 9 invalid emails set to empty (2 already empty). IDs: 16, 18, 29, 34, 37, 50, 51, 53, 73.
+2026-12-08 18:08:03 | INFO     | customers.csv: Name, City and Email cleaned successfully!
+2026-12-08 18:08:03 | WARNING  | Rejected duplicate: ID 67, Igor Ferreira
+2026-12-08 18:08:03 | WARNING  | Rejected duplicate: ID 69, Thiago Souza
+2026-12-08 18:08:03 | WARNING  | Rejected duplicate: ID 50, Thiago Costa
+2026-12-08 18:08:03 | WARNING  | Rejected duplicate: ID 73, Helena Santos
+2026-12-08 18:08:03 | INFO     | Total of customers: 86
+2026-12-08 18:08:03 | INFO     | Total of customers kept: 82
+2026-12-08 18:08:03 | INFO     | Total of rejected customers: 4
+2026-12-08 18:08:03 | INFO     | File "customers.csv" updated/added to the "rejected" folder...
+2026-12-08 18:08:03 | INFO     | File "customers.csv" updated/added to the "silver" folder...
+2026-12-08 18:08:03 | INFO     | ------------------------------------------------------------
+2026-12-08 18:08:03 | INFO     | Checking equipment.csv...
+2026-12-08 18:08:03 | INFO     | equipment.csv: Model name and Date formats cleaned successfully!
+2026-12-08 18:08:03 | INFO     | 110 rows in total, 102 equipment rows kept, 4 equipments removed for duplicate customers, and 4 non-existing Customer_IDs removed.
+2026-12-08 18:08:03 | INFO     | File "equipment.csv" updated/added to the "rejected" folder...
+2026-12-08 18:08:03 | INFO     | File "equipment.csv" updated/added to the "silver" folder...
+2026-12-08 18:08:03 | INFO     | ------------------------------------------------------------
+2026-12-08 18:08:03 | INFO     | Checking tickets.csv...
+2026-12-08 18:08:03 | INFO     | tickets.csv: Status and Date formats cleaned successfully! 3 duplicate rows rejected.
+2026-12-08 18:08:03 | INFO     | tickets.csv: 207 rows kept after separation. 40 rejected by the validation rules.
+2026-12-08 18:08:03 | INFO     | 116 rows with status conflict = True | 91 rows with status conflict = False
+2026-12-08 18:08:03 | INFO     | 250 rows in total. 207 kept. 43 rejected.
+2026-12-08 18:08:03 | INFO     | File "tickets.csv" updated/added to the "rejected" folder...
+2026-12-08 18:08:03 | INFO     | File "tickets.csv" updated/added to the "silver" folder...
+2026-12-08 18:08:03 | INFO     | ------------------------------------------------------------
+2026-12-08 18:08:03 | INFO     | SILVER PIPELINE - EXECUTION COMPLETED
+2026-12-08 18:08:03 | INFO     | ============================================================
