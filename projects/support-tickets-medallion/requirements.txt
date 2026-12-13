@@ -1,0 +1,11 @@
+src\bronze.py:1:import csv
+src\bronze.py:2:from pathlib import Path
+src\bronze.py:3:import shutil
+src\bronze.py:4:import logging
+src\gold.py:1:import duckdb
+src\gold.py:2:from pathlib import Path
+src\silver.py:1:import csv
+src\silver.py:2:from pathlib import Path
+src\silver.py:3:import logging
+src\silver.py:4:import sys
+src\silver.py:5:from datetime import datetime as dt

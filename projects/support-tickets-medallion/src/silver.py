@@ -111,7 +111,7 @@ def read_csv(filename):
     header = []
 
     try:
-        with open(file_path / filename, mode='r', encoding='utf-8-sig', newline='' ) as file:
+        with open(file_path / filename, mode='r', encoding='utf-8-sig', newline='') as file:
                 log('info_div', f'Checking {filename}...')
                 data = csv.reader(file)
                 header = next(data)
@@ -394,8 +394,13 @@ def tickets_separation(table, equipment_table):
             rejected_rows.append(row + ['Equipment ID does not exist in the silver layer equipment.csv table'])
 
         else:
+            ## Checks for NULL status
+            if (row[4] == None or row[4] == '') and (row[2] != None and row[3] != None):
+                row[4] = 'Closed'
+
             ## Checks for status conflicts (Open or In Progress even though the closed at date is already filled)
             if (row[3] != None and row[4] == 'In Progress') or (row[3] != None and row[4] == 'Open'):
+                row[4] = 'Closed'
                 final_rows.append(row + [True])
                 count_true += 1
             else:

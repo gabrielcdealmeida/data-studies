@@ -129,7 +129,7 @@ Run the commands from the project root, because file paths are relative to it. E
 | Silver: customers | Done |
 | Silver: equipment | Done |
 | Silver: tickets | Done |
-| Gold tables | To do |
+| Gold tables | Ongoing |
 | Data quality report (rows in, kept and rejected per table) | To do |
 
 ## Tech
