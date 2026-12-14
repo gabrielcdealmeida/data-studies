@@ -1,64 +1,92 @@
-2026-12-09 10:10:29 | INFO     | ============================================================
-2026-12-09 10:10:29 | INFO     | BRONZE PIPELINE - EXECUTION STARTED
-2026-12-09 10:10:29 | INFO     | ============================================================
-2026-12-09 10:10:29 | INFO     | ------------------------------------------------------------
-2026-12-09 10:10:29 | INFO     | Checking customers.csv...
-2026-12-09 10:10:29 | INFO     | customers.csv copied to the bronze folder...
-2026-12-09 10:10:29 | INFO     | No columns missing in customers
-2026-12-09 10:10:29 | INFO     | Total of rows in table customers.csv: 86
-2026-12-09 10:10:29 | INFO     | Total of good rows in table customers.csv: 86
-2026-12-09 10:10:29 | INFO     | Total of bad rows in table customers.csv: 0
-2026-12-09 10:10:29 | INFO     | ------------------------------------------------------------
-2026-12-09 10:10:29 | INFO     | Checking equipment.csv...
-2026-12-09 10:10:29 | INFO     | equipment.csv copied to the bronze folder...
-2026-12-09 10:10:29 | INFO     | No columns missing in equipment
-2026-12-09 10:10:29 | INFO     | Total of rows in table equipment.csv: 110
-2026-12-09 10:10:29 | INFO     | Total of good rows in table equipment.csv: 110
-2026-12-09 10:10:29 | INFO     | Total of bad rows in table equipment.csv: 0
-2026-12-09 10:10:29 | INFO     | ------------------------------------------------------------
-2026-12-09 10:10:29 | INFO     | Checking tickets.csv...
-2026-12-09 10:10:29 | INFO     | tickets.csv copied to the bronze folder...
-2026-12-09 10:10:29 | INFO     | No columns missing in tickets
-2026-12-09 10:10:29 | INFO     | Total of rows in table tickets.csv: 250
-2026-12-09 10:10:29 | INFO     | Total of good rows in table tickets.csv: 250
-2026-12-09 10:10:29 | INFO     | Total of bad rows in table tickets.csv: 0
-2026-12-09 10:10:29 | INFO     | ------------------------------------------------------------
-2026-12-09 10:10:29 | INFO     | Total of rows: {'customers': 86, 'equipment': 110, 'tickets': 250}
-2026-12-09 10:10:29 | INFO     | ------------------------------------------------------------
-2026-12-09 10:10:29 | INFO     | BRONZE PIPELINE - EXECUTION COMPLETED
-2026-12-09 10:10:29 | INFO     | ============================================================
-2026-12-13 12:04:30 | INFO     | 
+2026-12-14 17:42:58 | INFO     | ============================================================
+2026-12-14 17:42:58 | INFO     | BRONZE PIPELINE - EXECUTION STARTED
+2026-12-14 17:42:58 | INFO     | ============================================================
+2026-12-14 17:42:58 | INFO     | ------------------------------------------------------------
+2026-12-14 17:42:58 | INFO     | Checking customers.csv...
+2026-12-14 17:42:58 | INFO     | customers.csv copied to the bronze folder...
+2026-12-14 17:42:58 | INFO     | No columns missing in customers
+2026-12-14 17:42:58 | INFO     | Total of rows in table customers.csv: 86
+2026-12-14 17:42:58 | INFO     | Total of good rows in table customers.csv: 86
+2026-12-14 17:42:58 | INFO     | Total of bad rows in table customers.csv: 0
+2026-12-14 17:42:58 | INFO     | ------------------------------------------------------------
+2026-12-14 17:42:58 | INFO     | Checking equipment.csv...
+2026-12-14 17:42:58 | INFO     | equipment.csv copied to the bronze folder...
+2026-12-14 17:42:58 | INFO     | No columns missing in equipment
+2026-12-14 17:42:58 | INFO     | Total of rows in table equipment.csv: 110
+2026-12-14 17:42:58 | INFO     | Total of good rows in table equipment.csv: 110
+2026-12-14 17:42:58 | INFO     | Total of bad rows in table equipment.csv: 0
+2026-12-14 17:42:58 | INFO     | ------------------------------------------------------------
+2026-12-14 17:42:58 | INFO     | Checking tickets.csv...
+2026-12-14 17:42:58 | INFO     | tickets.csv copied to the bronze folder...
+2026-12-14 17:42:58 | INFO     | No columns missing in tickets
+2026-12-14 17:42:58 | INFO     | Total of rows in table tickets.csv: 250
+2026-12-14 17:42:58 | INFO     | Total of good rows in table tickets.csv: 250
+2026-12-14 17:42:58 | INFO     | Total of bad rows in table tickets.csv: 0
+2026-12-14 17:42:58 | INFO     | ------------------------------------------------------------
+2026-12-14 17:42:58 | INFO     | Total of rows: {'customers': 86, 'equipment': 110, 'tickets': 250}
+2026-12-14 17:42:58 | INFO     | ------------------------------------------------------------
+2026-12-14 17:42:58 | INFO     | BRONZE PIPELINE - EXECUTION COMPLETED
+2026-12-14 17:42:58 | INFO     | ============================================================
 
-2026-12-13 12:04:30 | INFO     | ============================================================
-2026-12-13 12:04:30 | INFO     | SILVER PIPELINE - EXECUTION STARTED
-2026-12-13 12:04:30 | INFO     | ============================================================
-2026-12-13 12:04:30 | INFO     | ------------------------------------------------------------
-2026-12-13 12:04:30 | INFO     | Checking customers.csv...
-2026-12-13 12:04:30 | INFO     | 9 invalid emails set to empty (2 already empty). IDs: 16, 18, 29, 34, 37, 50, 51, 53, 73.
-2026-12-13 12:04:30 | INFO     | customers.csv: Name, City and Email cleaned successfully!
-2026-12-13 12:04:30 | WARNING  | Rejected duplicate: ID 67, Igor Ferreira
-2026-12-13 12:04:30 | WARNING  | Rejected duplicate: ID 69, Thiago Souza
-2026-12-13 12:04:30 | WARNING  | Rejected duplicate: ID 50, Thiago Costa
-2026-12-13 12:04:30 | WARNING  | Rejected duplicate: ID 73, Helena Santos
-2026-12-13 12:04:30 | INFO     | Total of customers: 86
-2026-12-13 12:04:30 | INFO     | Total of customers kept: 82
-2026-12-13 12:04:30 | INFO     | Total of rejected customers: 4
-2026-12-13 12:04:30 | INFO     | File "customers.csv" updated/added to the "rejected" folder...
-2026-12-13 12:04:30 | INFO     | File "customers.csv" updated/added to the "silver" folder...
-2026-12-13 12:04:30 | INFO     | ------------------------------------------------------------
-2026-12-13 12:04:30 | INFO     | Checking equipment.csv...
-2026-12-13 12:04:30 | INFO     | equipment.csv: Model name and Date formats cleaned successfully!
-2026-12-13 12:04:30 | INFO     | 110 rows in total, 102 equipment rows kept, 4 equipments removed for duplicate customers, and 4 non-existing Customer_IDs removed.
-2026-12-13 12:04:30 | INFO     | File "equipment.csv" updated/added to the "rejected" folder...
-2026-12-13 12:04:30 | INFO     | File "equipment.csv" updated/added to the "silver" folder...
-2026-12-13 12:04:30 | INFO     | ------------------------------------------------------------
-2026-12-13 12:04:30 | INFO     | Checking tickets.csv...
-2026-12-13 12:04:30 | INFO     | tickets.csv: Status and Date formats cleaned successfully! 3 duplicate rows rejected.
-2026-12-13 12:04:30 | INFO     | tickets.csv: 207 rows kept after separation. 40 rejected by the validation rules.
-2026-12-13 12:04:30 | INFO     | 116 rows with status conflict = True | 91 rows with status conflict = False
-2026-12-13 12:04:30 | INFO     | 250 rows in total. 207 kept. 43 rejected.
-2026-12-13 12:04:30 | INFO     | File "tickets.csv" updated/added to the "rejected" folder...
-2026-12-13 12:04:30 | INFO     | File "tickets.csv" updated/added to the "silver" folder...
-2026-12-13 12:04:30 | INFO     | ------------------------------------------------------------
-2026-12-13 12:04:30 | INFO     | SILVER PIPELINE - EXECUTION COMPLETED
-2026-12-13 12:04:30 | INFO     | ============================================================
+2026-12-14 17:43:04 | INFO     | ============================================================
+2026-12-14 17:43:04 | INFO     | SILVER PIPELINE - EXECUTION STARTED
+2026-12-14 17:43:04 | INFO     | ============================================================
+2026-12-14 17:43:04 | INFO     | ------------------------------------------------------------
+2026-12-14 17:43:04 | INFO     | Checking customers.csv...
+2026-12-14 17:43:04 | INFO     | 9 invalid emails set to empty (2 already empty). IDs: 16, 18, 29, 34, 37, 50, 51, 53, 73.
+2026-12-14 17:43:04 | INFO     | customers.csv: Name, City and Email cleaned successfully!
+2026-12-14 17:43:04 | WARNING  | Rejected duplicate: ID 67, Igor Ferreira
+2026-12-14 17:43:04 | WARNING  | Rejected duplicate: ID 69, Thiago Souza
+2026-12-14 17:43:04 | WARNING  | Rejected duplicate: ID 50, Thiago Costa
+2026-12-14 17:43:04 | WARNING  | Rejected duplicate: ID 73, Helena Santos
+2026-12-14 17:43:04 | INFO     | Total of customers: 86
+2026-12-14 17:43:04 | INFO     | Total of customers kept: 82
+2026-12-14 17:43:04 | INFO     | Total of rejected customers: 4
+2026-12-14 17:43:04 | INFO     | File "customers.csv" updated/added to the "rejected" folder...
+2026-12-14 17:43:04 | INFO     | File "customers.csv" updated/added to the "silver" folder...
+2026-12-14 17:43:04 | INFO     | ------------------------------------------------------------
+2026-12-14 17:43:04 | INFO     | Checking equipment.csv...
+2026-12-14 17:43:04 | INFO     | equipment.csv: Model name and Date formats cleaned successfully!
+2026-12-14 17:43:04 | INFO     | 110 rows in total, 102 equipment rows kept, 4 equipments removed for duplicate customers, and 4 non-existing Customer_IDs removed.
+2026-12-14 17:43:04 | INFO     | File "equipment.csv" updated/added to the "rejected" folder...
+2026-12-14 17:43:04 | INFO     | File "equipment.csv" updated/added to the "silver" folder...
+2026-12-14 17:43:04 | INFO     | ------------------------------------------------------------
+2026-12-14 17:43:04 | INFO     | Checking tickets.csv...
+2026-12-14 17:43:04 | INFO     | tickets.csv: Status and Date formats cleaned successfully! 3 duplicate rows rejected.
+2026-12-14 17:43:04 | INFO     | tickets.csv: 207 rows kept after separation. 40 rejected by the validation rules.
+2026-12-14 17:43:04 | INFO     | 116 rows with status conflict = True | 91 rows with status conflict = False
+2026-12-14 17:43:04 | INFO     | 250 rows in total. 207 kept. 43 rejected.
+2026-12-14 17:43:04 | INFO     | File "tickets.csv" updated/added to the "rejected" folder...
+2026-12-14 17:43:04 | INFO     | File "tickets.csv" updated/added to the "silver" folder...
+2026-12-14 17:43:04 | INFO     | ------------------------------------------------------------
+2026-12-14 17:43:04 | INFO     | SILVER PIPELINE - EXECUTION COMPLETED
+2026-12-14 17:43:04 | INFO     | ============================================================
+
+2026-12-14 18:39:05 | INFO     | ============================================================
+2026-12-14 18:39:05 | INFO     | GOLD PIPELINE - EXECUTION STARTED
+2026-12-14 18:39:05 | INFO     | ============================================================
+2026-12-14 18:39:05 | INFO     | ------------------------------------------------------------
+2026-12-14 18:39:05 | INFO     | Customers, Equipments and Tickets tables joined successfully...
+2026-12-14 18:39:06 | INFO     | 207 rows in total
+2026-12-14 18:39:06 | INFO     | 176 rows with "Closed" status used for the analysis - by status
+2026-12-14 18:39:06 | INFO     | 176 rows with "Closed" status used for the analysis - by closed_at NOT NULL
+2026-12-14 18:39:06 | INFO     | Closed ticket count matching. Difference: 0
+2026-12-14 18:39:06 | INFO     | ------------------------------------------------------------
+2026-12-14 18:39:06 | INFO     | Average service time per model: file created successfully...
+2026-12-14 18:39:06 | INFO     | 5 rows in total
+2026-12-14 18:39:06 | INFO     | ------------------------------------------------------------
+2026-12-14 18:39:06 | INFO     | Average service time per equipment_id: file created successfully...
+2026-12-14 18:39:06 | INFO     | 80 rows in total
+2026-12-14 18:39:06 | INFO     | ------------------------------------------------------------
+2026-12-14 18:39:06 | INFO     | Equipments that never had a ticket: file created successfully...
+2026-12-14 18:39:06 | INFO     | 18 rows in total
+2026-12-14 18:39:06 | INFO     | ------------------------------------------------------------
+2026-12-14 18:39:06 | INFO     | Recurrent tickets: file created successfully...
+2026-12-14 18:39:07 | INFO     | 12 rows in total
+2026-12-14 18:39:07 | INFO     | ------------------------------------------------------------
+2026-12-14 18:39:07 | INFO     | Rejected records by reason: file created successfully...
+2026-12-14 18:39:07 | INFO     | 8 different reasons in total
+2026-12-14 18:39:07 | INFO     | ------------------------------------------------------------
+2026-12-14 18:39:07 | INFO     | GOLD PIPELINE - EXECUTION COMPLETED
+2026-12-14 18:39:07 | INFO     | ============================================================
+

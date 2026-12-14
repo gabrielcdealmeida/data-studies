@@ -35,7 +35,6 @@ def log(level, string):
         logging.error(string)
 
     elif level == 'init':
-        logging.info('\n')
         logging.info("=" * 60) 
         logging.info(string)
         logging.info("=" * 60)
@@ -43,7 +42,7 @@ def log(level, string):
     elif level == 'end':
         logging.info("-" * 60) 
         logging.info(string)
-        logging.info("=" * 60)
+        logging.info(("=" * 60) + '\n')
 
 def correct_date(row, column_position):
     ## EXAMPLE: 01/02/2001 > 2001-02-01

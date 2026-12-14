@@ -104,7 +104,7 @@ Processing order: customers → equipment → tickets, so referential integrity 
 
 - Average resolution time per equipment and per model (closed tickets only).
 - Equipment with no tickets.
-- Recurring tickets: same equipment with a new ticket opened within 30 days of the previous one.
+- Recurring tickets: same equipment with a new ticket opened within 30 days of the closing of the previous one.
 - Rejected records count per reason, per table.
 
 ## How to run
@@ -129,7 +129,7 @@ Run the commands from the project root, because file paths are relative to it. E
 | Silver: customers | Done |
 | Silver: equipment | Done |
 | Silver: tickets | Done |
-| Gold tables | Ongoing |
+| Gold tables | Done |
 | Data quality report (rows in, kept and rejected per table) | To do |
 
 ## Tech
