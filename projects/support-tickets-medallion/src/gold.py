@@ -126,7 +126,7 @@ query_4 = f'''
     SELECT  DISTINCT
         t.ticket_id,
         e.equipment_id,
-        e.model,
+        e.model
     FROM "{equipment_file}" as e
     LEFT JOIN "{tickets_file}" as t
     ON e.equipment_id = t.equipment_id
@@ -219,6 +219,7 @@ if total_closed_rows != total_closed_rows_by_date:
     log('warning', f'Closed ticket count mismatch: {total_closed_rows} by status, {total_closed_rows_by_date} by closed_at. Check tickets with closed_at filled but status not "Closed".')
 else:
     log('info', f'Closed ticket count matching. Difference: {total_closed_rows_by_date - total_closed_rows}')
+
 duckdb.sql(query_2).show()
 duckdb.sql(f'''
     COPY ({query_2})

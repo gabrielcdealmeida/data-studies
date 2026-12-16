@@ -1,111 +1,135 @@
+```markdown
 # Support Tickets Medallion Pipeline
 
-A small data engineering project that turns messy technical support data into clean, analysis-ready tables, using the **medallion architecture** (bronze → silver → gold) with Python and DuckDB.
+A data engineering project that turns messy technical support data into clean, analysis-ready tables using the **medallion architecture** (Bronze → Silver → Gold) with Python and DuckDB.
 
-> **Status:** work in progress. See [Project status](#project-status).
+> **Status:** Completed (v1).
 
 ## Goal
 
-Practice the full path from dirty source files to trusted data:
+Practice the full path from raw source files to curated analytical outputs:
 
-- Ingest raw CSV files without changing them (bronze).
-- Clean, standardize and validate them, sending invalid records to a rejected area with the reason (silver).
-- Join the clean tables and deliver answers to business questions (gold).
-- Log every step, so each run can be audited.
+- Ingest raw CSV files without modifying their contents (Bronze).
+- Clean, standardize, and validate records, routing invalid or duplicate rows to `data/rejected/` with a `reason` column (Silver).
+- Join Silver tables and generate analytical outputs (Gold).
+- Log execution steps and row counts for auditability.
 
 ## Data
 
-The input is three CSV files in `data/raw/`:
+The pipeline expects three CSV files in `data/raw/`:
 
 | File | Content |
 |---|---|
-| `customers.csv` | Customers: id, name, city, email |
-| `equipment.csv` | Installed equipment: id, model, customer, install date |
-| `tickets.csv` | Support tickets: id, equipment, opened/closed dates, status |
+| `customers.csv` | Customers: `customer_id`, `name`, `city`, `email` |
+| `equipment.csv` | Installed equipment: `equipment_id`, `model`, `customer_id`, `install_date` |
+| `tickets.csv` | Support tickets: `ticket_id`, `equipment_id`, `opened_at`, `closed_at`, `status` |
 
-**The data is synthetic.** It was generated with an AI assistant, with intentional errors, to simulate dirty source data. It does not contain real people or companies.
+**The data is synthetic.** It was randomly generated using an AI assistant with intentional data quality issues to simulate dirty source data and does not represent real people, companies, or equipment.
 
-Intentional problems include inconsistent name and city spelling, invalid emails, duplicated customers, model names written in several ways, dates in mixed formats, orphan foreign keys, repeated ticket ids, empty fields, closing dates before opening dates and status values in two languages.
+Intentional issues include inconsistent casing and spacing, misspelled city and model names, invalid or missing emails, duplicate records, mixed date/datetime formats, orphan foreign keys, missing opening dates, `closed_at` earlier than `opened_at`, closed tickets missing `closed_at`, and status values in Portuguese and English.
 
 ## Architecture
 
-```
+```text
 data/raw  ──►  bronze  ──►  silver  ──►  gold
                               │
-                              └──►  rejected (invalid records + reason)
+                              └──►  rejected (invalid/duplicate/orphan records + reason)
+
 ```
 
 | Layer | Purpose |
-|---|---|
-| **Raw** | Source files, exactly as received. |
-| **Bronze** | Faithful copy of the raw files. Nothing is corrected. Checks that files exist, required columns are present and rows are well formed, and logs the row counts. |
-| **Silver** | Cleaned and standardized tables. Records that break a rule are written to `data/rejected/` with a `reason` column instead of being silently dropped. |
-| **Gold** | Final tables that answer business questions. |
+| --- | --- |
+| **Raw** | Source CSV files as received. |
+| **Bronze** | Faithful copy of raw files (`shutil.copy2`), checking file existence, expected headers, and malformed row lengths while logging counts. |
+| **Silver** | Standardized and validated tables in `data/silver/`, plus rejected/quarantined rows with `reason` in `data/rejected/`. |
+| **Gold** | Analytical tables exported as CSVs in `data/gold/` using DuckDB. |
 
 ## Project structure
 
-```
+```text
 support-tickets-medallion/
 ├── data/
 │   ├── raw/        # dirty source files
-│   ├── bronze/     # faithful copy of raw
-│   ├── silver/     # cleaned and standardized
-│   ├── gold/       # final analytical tables
-│   └── rejected/   # invalid records, with reason
+│   ├── bronze/     # faithful copy of raw files
+│   ├── silver/     # cleaned and standardized tables
+│   ├── gold/       # analytical output CSVs
+│   └── rejected/   # rejected rows with reason
 ├── src/
 │   ├── bronze.py
 │   ├── silver.py
 │   └── gold.py
-├── logs/           # execution logs
+├── logs/           # execution logs (log.txt)
 ├── requirements.txt
 └── README.md
+
 ```
 
 ## Data quality rules
 
-Processing order: customers → equipment → tickets, so referential integrity cascades from parent to child tables.
+Processing runs sequentially: **Bronze → Silver → Gold**, with Silver processing `customers` → `equipment` → `tickets`.
 
 ### General
 
-- Raw files are read as UTF-8 with BOM (`utf-8-sig`).
-- Bronze keeps the data exactly as received. All fixes happen in silver.
-- Invalid records are never silently dropped: they go to `data/rejected/` with a `reason` column.
+* CSV files are read with `utf-8-sig`.
+* Bronze does not alter data values; transformations and rejections happen in Silver.
+* Rejected rows are written to `data/rejected/<table_name>.csv` with a `reason` column.
 
-### customers
+### Customers (`silver.py`)
 
-- Names: trim, collapse repeated spaces, standardize capitalization.
-- City: normalize case, accents and abbreviations to one canonical name (e.g. "Maua", "MAUÁ" → "Mauá"; "S.Bernardo do Campo" → "São Bernardo do Campo").
-- Invalid or missing email: the customer is kept and the email is set to empty (it is not needed for the analysis).
-- Duplicate customer = same normalized name **and** same normalized city. The record with a valid email is kept (tie-break: lowest `customer_id`); the others are rejected. The same name in different cities is **not** a duplicate.
+* `name`: stripped, extra internal whitespace collapsed, and formatted with `.title()`.
+* `city`: formatted with `.title()`, whitespace normalized, and mapped for known variants (`Sao Paulo` → `São Paulo`, `S.Bernardo Do Campo` / `S. Bernardo Do Campo` → `São Bernardo Do Campo`, `Maua` → `Mauá`, `Santo Andre` → `Santo André`).
+* `email`: trimmed; missing values or emails without `@` or containing `@@` are cleared to `""`.
+* Deduplication: rows with the same `(name, city)` are treated as duplicates; duplicate rows are sent to `data/rejected/customers.csv` with reason `Duplicate customer`.
 
-### equipment
+### Equipment (`silver.py`)
 
-- Model: normalize spelling and map every variant to the 5 canonical models (Cast Master 5, Print Pro 3D, Polishtech 300, Micro Welder X2, GT Laser 20W).
-- Install date: parse the two known formats (`YYYY-MM-DD` and `DD/MM/YYYY`) and output ISO dates. A missing date is kept as empty.
-- Missing `customer_id`, or one that is not in the clean customers table: rejected.
+* `model`: trimmed, hyphens replaced with spaces, title-cased, and mapped to canonical model names (`Micro Welder X2`, `Cast Master 5`, `GT Laser 20W`, `Print Pro 3D`, plus any already-standard names such as `Polishtech 300`).
+* `install_date`: parsed across supported date and datetime formats (`%d/%m/%Y`, `%d-%b-%Y`, `%Y-%m-%d`, `%Y-%m-%d %H:%M:%S`, `%Y-%m-%d %H:%M`, `%d/%m/%Y %H:%M:%S`, `%d/%m/%Y %H:%M`) into `YYYY-MM-DD`, or `None` if unparseable.
+* Foreign key check: equipment whose `customer_id` is not present in the kept `customers` rows is rejected (`Customer_ID does not exist in source` or `Customer_ID removed as a duplicate from customers.csv`).
 
-### tickets
+### Tickets (`silver.py`)
 
-- Duplicate `ticket_id`: keep the first occurrence in file order and reject the rest. The repeated ids belong to different tickets, so this is a documented trade-off.
-- Missing `equipment_id`, or one that is not in the clean equipment table: rejected.
-- Missing or unparseable `opened_at`: rejected.
-- `closed_at` earlier than `opened_at`: rejected.
-- Status: map all variants to 3 values: `open`, `in_progress`, `closed` (Aberto/Open → `open`, Fechado/Closed → `closed`).
-- `closed_at` is the source of truth for "closed". If the raw status disagrees with a valid `closed_at`, the ticket is kept and flagged as a status conflict instead of being rejected.
-- Status says closed but `closed_at` is empty: rejected.
+* `status`: stripped, title-cased, and mapped (`Aberto` → `Open`, `Fechado` → `Closed`).
+* `opened_at` and `closed_at`: parsed to `YYYY-MM-DD` or `None`.
+* Duplicate `ticket_id`: first occurrence is kept for further checks; subsequent occurrences are rejected (`Duplicate Ticket ID`).
+* Validation & rejection rules:
+* Missing `opened_at` (`None`) → rejected (`No opening date`).
+* `opened_at` later than `closed_at` → rejected (`Opened_at is later than closed_at`).
+* `status == 'Closed'` with missing `closed_at` → rejected (`Status closed but no closed_at date informed`).
+* `equipment_id` not found in kept `equipment` rows → rejected (`Equipment ID does not exist in the silver layer equipment.csv table`).
+
+
+* Status normalization & conflict flag:
+* Missing status with both dates present is set to `'Closed'`.
+* If `closed_at` is present and status is `'Open'` or `'In Progress'`, status is set to `'Closed'` and `status_conflict` is set to `True` (otherwise `False`).
+
 
 
 ### Known limitations
 
-- Customers with the same name and city are treated as duplicates, which may merge two different people.
-- Fuzzy matching of similar names or emails is out of scope.
+* Deduplicating customers by `(name, city)` may treat two distinct people with the same name and city as duplicates.
+* Fuzzy matching for typos/variations beyond explicit rules is out of scope.
 
-## Gold tables (planned)
 
-- Average resolution time per equipment and per model (closed tickets only).
-- Equipment with no tickets.
-- Recurring tickets: same equipment with a new ticket opened within 30 days of the closing of the previous one.
-- Rejected records count per reason, per table.
+
+## What I learned and highlights
+
+- **Pipeline flow and project structure:** Gained a clear, practical understanding of how a data pipeline works end-to-end, in what sequence steps should run, why each layer exists, and how to organize folders cleanly for a data project.
+- **First time using `logging` and custom exceptions:** Used Python's `logging` module for execution tracking and created a custom exception class (`ColumnsError`) for the first time.
+- **File paths and copying with `pathlib` and `shutil`:** Used `Path` to resolve project paths cleanly and reference specific files/directories, and `shutil.copy2` to copy raw files into Bronze without modifying them.
+- **Modularization and custom helper functions:** Made a major step forward in breaking code into functions instead of monolithic blocks, including a custom `log()` helper for distinct visual formatting (start/end banners and section dividers) and an expanded fallback-chain date parser built as a reusable function rather than an inline snippet.
+- **Batch ingestion without repetition in Bronze:** Iterated over a list of input files through a shared processing block instead of repeating `with open(...)` and validation boilerplate for each file.
+- **DuckDB CLI and `COPY` exports:** Went beyond basic queries by using the DuckDB CLI in the terminal to inspect data between steps, filter conditions on the fly, and validate name cleaning/deduplication (`SELECT DISTINCT`) until only the expected normalized values remained, as well as using `COPY ... TO` to materialize Gold queries directly into CSV files.
+
+
+
+## Gold outputs (`gold.py`)
+
+* `average_service_time_per_model.csv`: average resolution time (`closed_at - opened_at`, rounded to 2 decimals) per model for tickets with `status = 'Closed'`.
+* `average_service_time_per_equipment_id.csv`: average resolution time per `equipment_id` for tickets with `status = 'Closed'`.
+* `equipments_that_never_had_a_ticket.csv`: equipment records with no matching tickets.
+* `recurrent_tickets.csv`: tickets where the same `equipment_id` has a new ticket opened within 0 to 30 days after the previous ticket's `closed_at`.
+* `rejecteds_by_reason.csv`: count of rejected rows grouped by `reason` and source (`tickets`, `customers`, `equipments`).
 
 ## How to run
 
@@ -113,25 +137,16 @@ From the project root:
 
 ```bash
 pip install -r requirements.txt
-
 python src/bronze.py
 python src/silver.py
 python src/gold.py
+
 ```
 
-Run the commands from the project root, because file paths are relative to it. Each run appends to the log files in `logs/`.
-
-## Project status
-
-| Step | Status |
-|---|---|
-| Bronze: copy, file/column/row checks, logging | Done |
-| Silver: customers | Done |
-| Silver: equipment | Done |
-| Silver: tickets | Done |
-| Gold tables | Done |
-| Data quality report (rows in, kept and rejected per table) | To do |
+Execution logs are appended to `logs/log.txt`.
 
 ## Tech
 
-Python (standard library `csv` and `logging`), DuckDB for exploration and analysis, Git.
+* Python 3 (standard library: `csv`, `pathlib`, `shutil`, `logging`, `sys`, `datetime`)
+* DuckDB
+* Git & GitHub

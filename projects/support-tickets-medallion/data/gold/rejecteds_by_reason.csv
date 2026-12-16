@@ -1,9 +1,9 @@
 reason,source,total_rejected
 Equipment ID does not exist in the silver layer equipment.csv table,tickets,20
 Status closed but no closed_at date informed,tickets,13
-Duplicate customer,customers,4
-No opening date,tickets,4
 Customer_ID removed as a duplicate from customers.csv,equipments,4
+No opening date,tickets,4
+Duplicate customer,customers,4
 Customer_ID does not exist in source,equipments,4
 Opened_at is later than closed_at,tickets,3
 Duplicate Ticket ID,tickets,3
